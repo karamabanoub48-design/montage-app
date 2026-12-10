@@ -40,6 +40,7 @@ const fmt = (t) => {
   return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1).replace(/\.0$/, '');
 };
 const mb = (b) => (b / (1024 * 1024)).toFixed(1) + ' ميجا';
+const iso = (t) => '\u2066' + t + '\u2069';
 const arNum = (n) => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 
 function fail(msg) {
@@ -173,7 +174,7 @@ async function loadVideo(file) {
   el.fMeta.textContent = [
     mb(file.size),
     fmt(S.duration),
-    S.width + '×' + S.height,
+    iso(S.width + '×' + S.height),
     (S.vcodec || '?').toUpperCase() + (S.hasAudio ? ' + ' + (S.acodec || '').toUpperCase() : ' بدون صوت'),
   ].join(' • ');
 
@@ -315,8 +316,8 @@ function syncUI() {
   el.stTrim.textContent = whole ? 'الفيديو كله' : fmt(trimLen) + ' من ' + fmt(s.trimStart);
   el.optFast.setAttribute('aria-pressed', s.trimMode === 'fast' ? 'true' : 'false');
   el.optExact.setAttribute('aria-pressed', s.trimMode === 'exact' ? 'true' : 'false');
-  el.stSpeed.textContent = s.speed === 1 ? 'عادي' : AR(s.speed.toFixed(2).replace(/0$/, '')) + '×';
-  el.vSpeed.textContent = s.speed.toFixed(2).replace(/0$/, '') + '×';
+  el.stSpeed.textContent = s.speed === 1 ? 'عادي' : iso(AR(s.speed.toFixed(2).replace(/0$/, '')) + '×');
+  el.vSpeed.textContent = iso(s.speed.toFixed(2).replace(/0$/, '') + '×');
 
   const fr = [];
   if (s.rotate) fr.push(AR(Math.abs(s.rotate)) + '°');
@@ -352,7 +353,7 @@ function syncUI() {
   else if (p.copyAudio) bits.push('الصوت بيتنقل زي ما هو.');
   else bits.push('الصوت هيتعمل له ترميز AAC 192k (جودة عالية).');
   const outDur = p.dur / s.speed;
-  bits.push('مدة الناتج: ' + fmt(outDur) + ' • الأبعاد: ' + p.W + '×' + p.H + '.');
+  bits.push('مدة الناتج: ' + fmt(outDur) + ' • الأبعاد: ' + iso(p.W + '×' + p.H) + '.');
   el.planTxt.textContent = bits.join(' ');
 }
 
@@ -475,7 +476,7 @@ function showResult(blob, plan, secs) {
   el.resMeta.textContent = [
     'الحجم: ' + mb(blob.size),
     'المدة: ' + fmt(plan.dur / S.speed),
-    'الأبعاد: ' + plan.W + '×' + plan.H,
+    'الأبعاد: ' + iso(plan.W + '×' + plan.H),
     'الوقت اللي أخده: ' + AR(Math.round(secs)) + ' ثانية',
   ].join(' • ');
   el.result.hidden = false;
