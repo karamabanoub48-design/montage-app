@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مونتاج — مونتاج فيديو على تليفونك</title>
-<meta name="description" content="قص الفيديو، سرّعه، ظبّط الإطار، ضيف صورة أو صوت، من غير ما جودة الفيديو تقل.">
+<meta name="description" content="قص الفيديو، سرّعه، ظبّط الإطار، ضيف صورة أو صوت، والتطبيق بيقولك قبل التصدير إذا كانت الجودة هتفضل زي ما هي ولا هيتعمل ترميز تاني.">
 <meta name="theme-color" content="#0e1116">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.png">
@@ -95,7 +95,7 @@ video{width:100%;display:block;border-radius:12px;background:#000}
     <div class="mark">✂</div>
     <div>
       <h1>مونتاج</h1>
-      <div class="sub">مونتاج فيديو من تليفونك، من غير ما الجودة تقل.</div>
+      <div class="sub">قص، سرّع، ظبّط الإطار، ضيف صورة أو صوت — والتطبيق بيقولك قبل التصدير: الجودة هتفضل زي ما هي، ولا هيتعمل ترميز تاني.</div>
     </div>
   </div>
 
@@ -208,6 +208,7 @@ video{width:100%;display:block;border-radius:12px;background:#000}
           <div class="row"><span class="lbl">شفافية الصورة</span><span class="val" id="vImgO">100%</span></div>
           <input type="range" id="rImgO" min="10" max="100" step="5" value="100">
           <button class="chip" type="button" id="clearImg" style="margin-top:6px">شيل الصورة</button>
+          <p class="hint">الصورة بتفضل على الفيديو كله، وإضافة الصورة معناها إعادة ترميز الفيديو.</p>
         </div>
       </div>
     </details>
@@ -233,6 +234,7 @@ video{width:100%;display:block;border-radius:12px;background:#000}
     <div class="card" id="planCard">
       <div class="row" style="margin:0"><span class="lbl">النتيجة المتوقعة</span></div>
       <div class="note" id="planTxt">—</div>
+      <div class="note" id="planLegend" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">اللي بيسيب جودة الفيديو زي ما هي: <b>القص السريع</b> (بيقطع على أقرب نقطة مفتاحية)، و<b>الصوت</b> (مسحه أو تغييره أو إضافة صوت عليه). اللي بيعيد ترميز الفيديو: <b>القص الدقيق</b>، و<b>السرعة</b>، و<b>لف أو قلب الفيديو أو تغيير أبعاده أو دقته</b>، و<b>الصورة</b> اللي بتتحط عليه.</div>
     </div>
   </section>
 

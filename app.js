@@ -301,7 +301,16 @@ function buildPlan() {
   if (audioMode === 'replace' || audioMode === 'mix' || s.img) args.push('-shortest');
   args.push('-movflags', '+faststart', '-y', 'out.mp4');
 
-  return { args, copyVideo, encVideo, copyAudio, encAudio, noAudio, audioMode, dur, W, H, fc };
+  const reasons = [];
+  if (s.trimMode === 'exact') reasons.push('القص الدقيق');
+  if (s.speed !== 1) reasons.push('السرعة');
+  if (rot) reasons.push('لف الفيديو');
+  if (s.flipH || s.flipV) reasons.push('قلب الفيديو');
+  if (s.aspect !== 'original') reasons.push('تغيير الأبعاد');
+  if (s.res) reasons.push('تغيير الدقة');
+  if (s.img) reasons.push('الصورة');
+
+  return { args, copyVideo, encVideo, copyAudio, encAudio, noAudio, audioMode, dur, W, H, fc, reasons };
 }
 
 /* ---------- UI sync ---------- */
@@ -347,8 +356,8 @@ function syncUI() {
   // plan
   const p = buildPlan();
   const bits = [];
-  if (p.copyVideo) bits.push('الفيديو بيتنقل زي ما هو بالظبط — صفر فقدان في الجودة.');
-  else bits.push('الفيديو هيتعمل له إعادة ترميز بجودة عالية جدًا (CRF 18) عشان التعديلات تتنفذ.');
+  if (p.copyVideo) bits.push('جودة الفيديو: زي ما هي بالظبط — الفيديو بيتنقل من غير أي إعادة ترميز.');
+  else bits.push('جودة الفيديو: هيتعمل له إعادة ترميز بجودة عالية (CRF 18) عشان ' + p.reasons.join(' و') + '.');
   if (p.noAudio) bits.push('هيتشال الصوت.');
   else if (p.copyAudio) bits.push('الصوت بيتنقل زي ما هو.');
   else bits.push('الصوت هيتعمل له ترميز AAC 192k (جودة عالية).');
@@ -461,13 +470,13 @@ function showResult(blob, plan, secs) {
   const losslessA = !plan.encAudio && !plan.noAudio;
   if (losslessV && (losslessA || plan.noAudio)) {
     el.resBadge.className = 'badge ok';
-    el.resBadge.textContent = 'بدون أي فقدان في جودة الفيديو';
+    el.resBadge.textContent = 'جودة الفيديو زي ما هي — من غير أي إعادة ترميز';
   } else if (losslessV) {
     el.resBadge.className = 'badge ok';
     el.resBadge.textContent = 'الفيديو زي ما هو — الصوت بس اللي اتعالج';
   } else {
     el.resBadge.className = 'badge re';
-    el.resBadge.textContent = 'الفيديو اتعمل له إعادة ترميز بجودة عالية (CRF 18)';
+    el.resBadge.textContent = 'الفيديو اتعمل له إعادة ترميز (CRF 18) عشان ' + (plan.reasons && plan.reasons.length ? plan.reasons.join(' و') : 'التعديلات');
   }
   const d = new Date();
   const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
