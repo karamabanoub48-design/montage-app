@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مونتاج — مونتاج فيديو على تليفونك</title>
+<meta name="description" content="قص الفيديو، سرّعه، ظبّط الإطار، ضيف صورة أو صوت، من غير ما جودة الفيديو تقل.">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.png">
+<style>
+:root{
+  --bg:#0e1116; --bg2:#151a21; --card:#171d25; --line:#242c37;
+  --tx:#eef2f7; --dim:#9aa7b8; --acc:#2ee59d; --acc2:#0f3f2e; --warn:#ffb020; --bad:#ff5d5d;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%, #16303a 0%, var(--bg) 55%) fixed, var(--bg);
+  color:var(--tx);
+  font-family:"Segoe UI",Roboto,"Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,system-ui,sans-serif;
+  font-size:16px; line-height:1.6;
+  padding:0 0 calc(96px + env(safe-area-inset-bottom));
+}
+main{max-width:600px;margin:0 auto;padding:18px 14px 0}
+h1,h2,h3,p{margin:0}
+.hd{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.hd .mark{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:linear-gradient(145deg,#2ee59d,#0b8f63);display:grid;place-items:center;color:#08201a;font-size:22px;font-weight:800}
+.hd h1{font-size:24px;letter-spacing:-.3px}
+.hd .sub{font-size:13.5px;color:var(--dim);line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 12px}
+.big{display:block;width:100%;border:0;border-radius:14px;background:linear-gradient(160deg,#2ee59d,#12b47a);color:#062017;font:800 18px/1.2 inherit;padding:18px 14px;cursor:pointer}
+.big:active{transform:scale(.99)}
+.big[disabled]{opacity:.5}
+.hint{color:var(--dim);font-size:13px;margin-top:10px;line-height:1.55}
+.hint b{color:#cdd8e6;font-weight:600}
+details.card{padding:0;overflow:hidden}
+details.card>summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary .ico{width:26px;height:26px;border-radius:9px;background:var(--acc2);display:grid;place-items:center;font-size:14px}
+details.card>summary .st{margin-inline-start:auto;font-size:12px;font-weight:600;color:var(--acc);background:#0d2a20;border-radius:20px;padding:3px 9px;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details[open].card>summary{border-bottom:1px solid var(--line)}
+.body{padding:14px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 10px}
+.lbl{font-size:13.5px;color:var(--dim)}
+.val{font-variant-numeric:tabular-nums;font-size:13.5px;color:var(--tx);font-weight:700;background:#101720;border:1px solid var(--line);border-radius:9px;padding:3px 9px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:#222c38}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--acc);border:3px solid #0b1a15;box-shadow:0 2px 8px #0008}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#222c38}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:3px solid #0b1a15;border-radius:50%;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#111820;color:var(--tx);border-radius:11px;padding:9px 12px;font:600 13.5px/1.2 inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:#1f7a5c;color:#8df0c9}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:#111820;cursor:pointer}
+.opt[aria-pressed=true]{border-color:#1f7a5c;background:#0e2a21}
+.opt .dot{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:2px solid #3a4757;margin-top:2px;display:grid;place-items:center}
+.opt[aria-pressed=true] .dot{border-color:var(--acc)}
+.opt[aria-pressed=true] .dot:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.opt .t{font-size:14.5px;font-weight:700}
+.opt .d{font-size:12.5px;color:var(--dim);line-height:1.5;margin-top:2px}
+video{width:100%;display:block;border-radius:12px;background:#000}
+.fileinfo{display:flex;gap:12px;align-items:center}
+.fileinfo .thumb{width:64px;height:64px;border-radius:11px;background:#0b1017;display:grid;place-items:center;font-size:26px;flex:0 0 64px}
+.fileinfo .nm{font-weight:700;font-size:14.5px;word-break:break-all;line-height:1.35}
+.fileinfo .mt{font-size:12.5px;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.runbar{position:fixed;inset-inline:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,#0b0e12 40%,#0b0e12e8 75%,#0b0e1200);display:none}
+.runbar.on{display:block}
+.runbar .in{max-width:600px;margin:0 auto;display:flex;gap:10px}
+.runbar .go{flex:1;border:0;border-radius:14px;background:linear-gradient(160deg,#2ee59d,#12b47a);color:#062017;font:800 17px/1 inherit;padding:17px 12px;cursor:pointer}
+.runbar .go[disabled]{opacity:.55}
+.runbar .cancel{border:1px solid #4a2b2b;background:#241518;color:#ffb3b3;border-radius:14px;font:700 14px/1 inherit;padding:0 16px;cursor:pointer}
+.prog{height:8px;border-radius:8px;background:#1b232d;overflow:hidden;margin-top:10px}
+.prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12b47a,#2ee59d);transition:width .3s}
+.ptxt{font-size:12.5px;color:var(--dim);margin-top:7px;text-align:center;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 11px;margin-bottom:9px}
+.badge.ok{background:#0d2a20;color:#7ff0c4}
+.badge.re{background:#2a2210;color:#ffcf7a}
+.note{font-size:12.5px;color:var(--dim);line-height:1.6}
+.dl{display:block;width:100%;text-align:center;text-decoration:none;border-radius:14px;background:linear-gradient(160deg,#2ee59d,#12b47a);color:#062017;font:800 17px/1 inherit;padding:17px 12px;margin-top:12px}
+.ghost{display:block;width:100%;text-align:center;border:1px solid var(--line);background:#111820;color:var(--tx);border-radius:14px;font:700 15px/1 inherit;padding:15px 12px;margin-top:10px;cursor:pointer}
+.engine{font-size:12.5px;color:var(--dim);margin-top:8px;display:flex;align-items:center;gap:7px;justify-content:center}
+.engine i{width:7px;height:7px;border-radius:50%;background:#3a4757;display:block}
+.engine.on i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.err{border-color:#5a2b2b;background:#1e1416}
+.err .t{color:#ffb3b3;font-weight:700;margin-bottom:4px}
+.err .d{font-size:12.5px;color:#d8b9b9;word-break:break-word}
+.foot{color:#5d6a7a;font-size:11.5px;text-align:center;margin:18px 0 0;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd">
+    <div class="mark">✂</div>
+    <div>
+      <h1>مونتاج</h1>
+      <div class="sub">مونتاج فيديو من تليفونك، من غير ما الجودة تقل.</div>
+    </div>
+  </div>
+
+  <section id="pick" class="card">
+    <button id="pickBtn" class="big" type="button">اختار فيديو من التليفون</button>
+    <p class="hint">من المعرض أو من الكاميرا. الفيديو بيتعالج جوه تليفونك ومش بيترفع على أي سيرفر.</p>
+    <div class="engine" id="engineChip"><i></i><span>محرّك المونتاج: بيتحمّل أول مرة بس</span></div>
+  </section>
+  <input type="file" id="fileInput" accept="video/*" hidden>
+  <input type="file" id="imgInput" accept="image/*" hidden>
+  <input type="file" id="audInput" accept="audio/*" hidden>
+
+  <section id="editor" hidden>
+    <div class="card fileinfo">
+      <div class="thumb">🎬</div>
+      <div>
+        <div class="nm" id="fName">—</div>
+        <div class="mt" id="fMeta">—</div>
+      </div>
+    </div>
+    <div class="card" style="padding:8px">
+      <video id="preview" controls playsinline preload="metadata"></video>
+    </div>
+
+    <details class="card" open>
+      <summary><span class="ico">✂️</span> القص <span class="st" id="stTrim">—</span></summary>
+      <div class="body">
+        <div class="row"><span class="lbl">يبدأ من</span><span class="val" id="vStart">0:00</span></div>
+        <input type="range" id="rStart" min="0" max="100" step="0.01" value="0">
+        <div class="row"><span class="lbl">يخلص عند</span><span class="val" id="vEnd">0:00</span></div>
+        <input type="range" id="rEnd" min="0" max="100" step="0.01" value="100">
+        <div class="chips" style="margin-top:4px">
+          <button class="chip" type="button" data-play="start">خُد بداية من مكان الفيديو</button>
+          <button class="chip" type="button" data-play="end">خُد نهاية من مكان الفيديو</button>
+          <button class="chip" type="button" id="resetTrim">الفيديو كله</button>
+        </div>
+        <div class="row" style="margin-top:14px"><span class="lbl">طريقة القص</span></div>
+        <div class="opt" id="optFast" role="button" aria-pressed="true">
+          <span class="dot"></span>
+          <span><span class="t">قص سريع بدون أي فقدان في الجودة</span><span class="d">الفيديو بيتنقل زي ما هو من غير إعادة ترميز. القطع بيقف على أقرب نقطة مفتاحية، يعني ممكن يزيد أو يقل جزء من الثانية.</span></span>
+        </div>
+        <div class="opt" id="optExact" role="button" aria-pressed="false">
+          <span class="dot"></span>
+          <span><span class="t">قص دقيق بالملي</span><span class="d">بيقطع على الثانية بالظبط، بس بيعيد ترميز الفيديو (أبطأ، والجودة شبه الأصلية).</span></span>
+        </div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="ico">⚡</span> السرعة <span class="st" id="stSpeed">عادي</span></summary>
+      <div class="body">
+        <div class="row"><span class="lbl">سرعة الفيديو والصوت</span><span class="val" id="vSpeed">1.0×</span></div>
+        <input type="range" id="rSpeed" min="0.25" max="3" step="0.05" value="1">
+        <div class="chips" style="margin-top:6px">
+          <button class="chip" type="button" data-speed="0.5">بطيء ٠.٥×</button>
+          <button class="chip" type="button" data-speed="1">عادي ١×</button>
+          <button class="chip" type="button" data-speed="1.5">أسرع ١.٥×</button>
+          <button class="chip" type="button" data-speed="2">أسرع ٢×</button>
+          <button class="chip" type="button" data-speed="3">أسرع ٣×</button>
+        </div>
+        <p class="hint">الصوت بيتسرّع مع الفيديو ونبرة الصوت بتفضل زي ما هي. السرعة محتاجة إعادة ترميز، فبتاخد وقت على التليفون.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="ico">🖼️</span> الإطار والاتجاه <span class="st" id="stFrame">زي الأصل</span></summary>
+      <div class="body">
+        <div class="row"><span class="lbl">لف الفيديو</span></div>
+        <div class="chips" style="margin-bottom:12px">
+          <button class="chip" type="button" data-rot="-90">↺ ٩٠° شمال</button>
+          <button class="chip" type="button" data-rot="90">↻ ٩٠° يمين</button>
+          <button class="chip" type="button" data-rot="180">١٨٠°</button>
+          <button class="chip" type="button" id="flipH">قلب أفقي</button>
+          <button class="chip" type="button" id="flipV">قلب رأسي</button>
+        </div>
+        <div class="row"><span class="lbl">أبعاد الفيديو</span></div>
+        <div class="chips" style="margin-bottom:12px" id="aspectChips">
+          <button class="chip" type="button" data-aspect="original" aria-pressed="true">زي الأصل</button>
+          <button class="chip" type="button" data-aspect="9:16" aria-pressed="false">٩:١٦ ستوري</button>
+          <button class="chip" type="button" data-aspect="1:1" aria-pressed="false">١:١ مربع</button>
+          <button class="chip" type="button" data-aspect="4:5" aria-pressed="false">٤:٥ انستجرام</button>
+          <button class="chip" type="button" data-aspect="16:9" aria-pressed="false">١٦:٩ يوتيوب</button>
+        </div>
+        <div class="row"><span class="lbl">دقة التصدير</span></div>
+        <div class="chips" id="resChips">
+          <button class="chip" type="button" data-res="0" aria-pressed="true">زي الأصل</button>
+          <button class="chip" type="button" data-res="1080" aria-pressed="false">1080p</button>
+          <button class="chip" type="button" data-res="720" aria-pressed="false">720p</button>
+          <button class="chip" type="button" data-res="480" aria-pressed="false">480p</button>
+        </div>
+        <p class="hint">التغيير في الأبعاد أو الاتجاه محتاج إعادة ترميز. لو مش محتاجه سيبها «زي الأصل».</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="ico">🏷️</span> صورة على الفيديو <span class="st" id="stImg">مفيش</span></summary>
+      <div class="body">
+        <button class="ghost" type="button" id="pickImg" style="margin-top:0">اختار صورة (لوجو أو علامة مائية)</button>
+        <div id="imgOpts" hidden style="margin-top:14px">
+          <div class="row"><span class="lbl">مكان الصورة</span></div>
+          <div class="chips" id="posChips" style="margin-bottom:12px">
+            <button class="chip" type="button" data-pos="tl" aria-pressed="true">فوق شمال</button>
+            <button class="chip" type="button" data-pos="tr" aria-pressed="false">فوق يمين</button>
+            <button class="chip" type="button" data-pos="bl" aria-pressed="false">تحت شمال</button>
+            <button class="chip" type="button" data-pos="br" aria-pressed="false">تحت يمين</button>
+            <button class="chip" type="button" data-pos="c" aria-pressed="false">في النص</button>
+          </div>
+          <div class="row"><span class="lbl">حجم الصورة</span><span class="val" id="vImgW">20%</span></div>
+          <input type="range" id="rImgW" min="5" max="70" step="1" value="20">
+          <div class="row"><span class="lbl">شفافية الصورة</span><span class="val" id="vImgO">100%</span></div>
+          <input type="range" id="rImgO" min="10" max="100" step="5" value="100">
+          <button class="chip" type="button" id="clearImg" style="margin-top:6px">شيل الصورة</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="ico">🔊</span> الصوت <span class="st" id="stAudio">زي ما هو</span></summary>
+      <div class="body">
+        <div class="opt" id="aKeep" role="button" aria-pressed="true"><span class="dot"></span><span><span class="t">سيب الصوت زي ما هو</span><span class="d">الصوت الأصلي بيتنقل زي ما هو من غير إعادة ترميز.</span></span></div>
+        <div class="opt" id="aRemove" role="button" aria-pressed="false"><span class="dot"></span><span><span class="t">امسح الصوت خالص</span><span class="d">الفيديو بيتنقل زي ما هو، بدون أي فقدان في الجودة، ومسح الصوت سريع جدًا.</span></span></div>
+        <div class="opt" id="aReplace" role="button" aria-pressed="false"><span class="dot"></span><span><span class="t">غيّر الصوت بصوت تاني</span><span class="d">تختار ملف صوت من تليفونك، والفيديو نفسه بيفضل زي ما هو بدون إعادة ترميز.</span></span></div>
+        <div class="opt" id="aMix" role="button" aria-pressed="false"><span class="dot"></span><span><span class="t">ضيف صوت مع الصوت الأصلي</span><span class="d">موسيقى أو تعليق فوق الصوت الأصلي، والفيديو بيفضل زي ما هو.</span></span></div>
+        <div id="audFileRow" hidden style="margin-top:10px">
+          <button class="ghost" type="button" id="pickAud" style="margin-top:0">اختار ملف الصوت</button>
+          <div class="note" id="audName" style="margin-top:8px"></div>
+          <div class="row" style="margin-top:12px"><span class="lbl" id="lblAudVol">مستوى الصوت الجديد</span><span class="val" id="vAudVol">100%</span></div>
+          <input type="range" id="rAudVol" min="0" max="150" step="5" value="100">
+        </div>
+        <div class="row" style="margin-top:14px"><span class="lbl">مستوى الصوت الأصلي</span><span class="val" id="vVol">100%</span></div>
+        <input type="range" id="rVol" min="0" max="200" step="5" value="100">
+      </div>
+    </details>
+
+    <div class="card" id="planCard">
+      <div class="row" style="margin:0"><span class="lbl">النتيجة المتوقعة</span></div>
+      <div class="note" id="planTxt">—</div>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <div class="badge ok" id="resBadge">جاهز</div>
+      <video id="outPreview" controls playsinline preload="metadata"></video>
+      <div class="note" id="resMeta" style="margin-top:10px"></div>
+      <a class="dl" id="dlBtn" download>حمّل الفيديو</a>
+      <button class="ghost" type="button" id="againBtn">اعمل تعديل تاني على نفس الفيديو</button>
+      <button class="ghost" type="button" id="newBtn">فيديو جديد</button>
+    </div>
+  </section>
+
+  <div class="card err" id="errCard" hidden>
+    <div class="t">حصلت مشكلة</div>
+    <div class="d" id="errTxt"></div>
+  </div>
+
+  <p class="foot">كل حاجة بتتعالج جوه تليفونك. مفيش فيديو بيطلع من الجهاز.</p>
+</main>
+
+<div class="runbar" id="runbar">
+  <div class="in" style="flex-direction:column">
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="ptxt" id="progTxt">جاهز</div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="go" type="button" id="runBtn">ابدأ المونتاج</button>
+      <button class="cancel" type="button" id="cancelBtn" hidden>إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

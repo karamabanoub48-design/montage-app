@@ -1,0 +1,12 @@
+{
+  "name": "مونتاج — استوديو الفيديو",
+  "short_name": "مونتاج",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1116",
+  "theme_color": "#0e1116",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [{ "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
