@@ -1,5 +1,7 @@
 import { FFmpeg } from './ff-index.js';
 
+const BUILD = 4;
+
 /* ---------- state ---------- */
 const S = {
   file: null, ext: 'mp4', duration: 0, width: 0, height: 0, rotation: 0,
@@ -571,3 +573,11 @@ el.preview.addEventListener('error', () => {
 });
 
 syncUI();
+
+/* if a newer script is served with an older cached page, pull the page again */
+try {
+  const mb = +(document.querySelector('meta[name="app-build"]') || {}).content;
+  if (mb && BUILD > mb && !location.search.includes('v=' + BUILD)) {
+    location.replace(location.pathname + '?v=' + BUILD);
+  }
+} catch (e) {}
